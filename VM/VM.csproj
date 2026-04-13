@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="MahApps.Metro" Version="2.4.10" />
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="5.1.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+    <PackageReference Include="WPFLocalizeExtension" Version="3.10.0" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Reference Include="MvCameraControl.Net">
+      <HintPath>..\ExternalLibraries\MvCameraControl.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageRenderControl">
+      <HintPath>..\ExternalLibraries\ImageRenderControl.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDCore.Net">
+      <HintPath>..\ExternalLibraries\MVDCore.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDImage.Net">
+      <HintPath>..\ExternalLibraries\MVDImage.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDShape.Net">
+      <HintPath>..\ExternalLibraries\MVDShape.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MvRenderActiveX.Net">
+      <HintPath>..\ExternalLibraries\MvRenderActiveX.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <HintPath>..\ExternalLibraries\System.Windows.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsFormsIntegration">
+      <HintPath>..\ExternalLibraries\WindowsFormsIntegration.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

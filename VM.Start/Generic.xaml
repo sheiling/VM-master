@@ -1,0 +1,15 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:cvt="clr-namespace:VM.Start.Assets.Converter"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/VM.Start;component/Assets/Collection.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Style 定义 -->
+    <Style TargetType="CheckBox" BasedOn="{StaticResource MahApps.Styles.CheckBox.Win10}" >
+        <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+    </Style>
+</ResourceDictionary>

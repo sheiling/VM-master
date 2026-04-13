@@ -1,0 +1,40 @@
+# Build and Release Folders
+bin-debug/
+bin-release/
+[Oo]bj/
+[Bb]in/
+
+# Other files and folders
+.settings/
+
+# Executables
+*.swf
+*.air
+*.ipa
+*.apk
+
+# 忽略特定插件目录
+VisionPluginAssemblies/
+
+# 忽略资源文件
+*.resources.dll
+
+# 忽略编译生成的 DLL 和 PDB 文件
+*.pdb
+
+# 忽略 Visual Studio 临时文件
+.vs/
+*.suo
+*.user
+*.opendb
+*.VC.db
+
+# 忽略文件内容索引文件
+*.vsidx
+
+# 忽略特定 JSON 文件（如果不需要）
+*.json
+
+# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
+# should NOT be excluded as they contain compiler settings and other important
+# information for Eclipse / Flash Builder.

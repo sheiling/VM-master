@@ -1,0 +1,521 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+       <EnableDynamicLoading>true</EnableDynamicLoading>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Fonts\digital_display - 副本.ttf" />
+    <None Remove="Assets\Fonts\digital_display.ttf" />
+    <None Remove="Assets\Fonts\iconfont.ttf" />
+    <None Remove="Assets\Images\Alarm.png" />
+    <None Remove="Assets\Images\Error.png" />
+    <None Remove="Assets\Images\icon.jpeg" />
+    <None Remove="Assets\Images\Info.png" />
+    <None Remove="Assets\Images\Logo.jpg" />
+    <None Remove="Assets\Images\Logo.png" />
+    <None Remove="Assets\Images\SplashScreen.png" />
+    <None Remove="Assets\Images\SplashScreenBackground.png" />
+    <None Remove="Assets\Images\ToolBar\btnAddProject.png" />
+    <None Remove="Assets\Images\ToolBar\btnDeleteProject.png" />
+    <None Remove="Assets\Images\ToolBar\Continue.png" />
+    <None Remove="Assets\Images\ToolBar\DESIGN_ui.cn.png" />
+    <None Remove="Assets\Images\ToolBar\disable.png" />
+    <None Remove="Assets\Images\ToolBar\else.png" />
+    <None Remove="Assets\Images\ToolBar\elseif.png" />
+    <None Remove="Assets\Images\ToolBar\end.png" />
+    <None Remove="Assets\Images\ToolBar\ExpandUpAndDown.png" />
+    <None Remove="Assets\Images\ToolBar\export.png" />
+    <None Remove="Assets\Images\ToolBar\function.png" />
+    <None Remove="Assets\Images\ToolBar\if.png" />
+    <None Remove="Assets\Images\ToolBar\import.png" />
+    <None Remove="Assets\Images\ToolBar\loadRun.png" />
+    <None Remove="Assets\Images\ToolBar\lookup.png" />
+    <None Remove="Assets\Images\ToolBar\OnceStart.png" />
+    <None Remove="Assets\Images\ToolBar\OnlyDisplayProcessManage.png" />
+    <None Remove="Assets\Images\ToolBar\OnlyDisplayTool.png" />
+    <None Remove="Assets\Images\ToolBar\recycleEnd.png" />
+    <None Remove="Assets\Images\ToolBar\recycleStart.png" />
+    <None Remove="Assets\Images\ToolBar\right.png" />
+    <None Remove="Assets\Images\ToolBar\rightFlow.png" />
+    <None Remove="Assets\Images\ToolBar\SelectedExecute.png" />
+    <None Remove="Assets\Images\ToolBar\solutionList.png" />
+    <None Remove="Assets\Images\ToolBar\Start.png" />
+    <None Remove="Assets\Images\ToolBar\StepExecute.png" />
+    <None Remove="Assets\Images\ToolBar\Stop.png" />
+    <None Remove="Assets\Images\ToolBar\tsbCamera.png" />
+    <None Remove="Assets\Images\ToolBar\tsbCommunication.png" />
+    <None Remove="Assets\Images\ToolBar\tsbCopyModule.png" />
+    <None Remove="Assets\Images\ToolBar\tsbGlobalVar.png" />
+    <None Remove="Assets\Images\ToolBar\tsbInfo.png" />
+    <None Remove="Assets\Images\ToolBar\tsbNewSlotion.png" />
+    <None Remove="Assets\Images\ToolBar\tsbOpenSolution.png" />
+    <None Remove="Assets\Images\ToolBar\tsbPastemModule.png" />
+    <None Remove="Assets\Images\ToolBar\tsbRunCycle.png" />
+    <None Remove="Assets\Images\ToolBar\tsbRunOnce.png" />
+    <None Remove="Assets\Images\ToolBar\tsbSaveSolution.png" />
+    <None Remove="Assets\Images\ToolBar\tsbSettingModule.png" />
+    <None Remove="Assets\Images\ToolBar\tsbSettingProject.png" />
+    <None Remove="Assets\Images\ToolBar\tsbStop.png" />
+    <None Remove="Assets\Images\ToolBar\tsbUserManger.png" />
+    <None Remove="Assets\Images\ToolBar\unloadRun.png" />
+    <None Remove="Assets\Images\ToolBar\主流程.png" />
+    <None Remove="Assets\Images\ToolBar\子流程.png" />
+    <None Remove="Assets\Images\ToolBar\工具箱.png" />
+    <None Remove="Assets\Images\ToolBar\箭头-右.png" />
+    <None Remove="Assets\Images\Tool\AssignmentStr.png" />
+    <None Remove="Assets\Images\Tool\Binary.png" />
+    <None Remove="Assets\Images\Tool\Blob.png" />
+    <None Remove="Assets\Images\Tool\BuildLl.png" />
+    <None Remove="Assets\Images\Tool\CalculateOffset.png" />
+    <None Remove="Assets\Images\Tool\CallRun.png" />
+    <None Remove="Assets\Images\Tool\Coordinate.png" />
+    <None Remove="Assets\Images\Tool\CoordinateAffine.png" />
+    <None Remove="Assets\Images\Tool\CreatePoints.png" />
+    <None Remove="Assets\Images\Tool\CreateROI.png" />
+    <None Remove="Assets\Images\Tool\CreateString.png" />
+    <None Remove="Assets\Images\Tool\CSharpScript.png" />
+    <None Remove="Assets\Images\Tool\D.png" />
+    <None Remove="Assets\Images\Tool\DataCheck.png" />
+    <None Remove="Assets\Images\Tool\DataIn.png" />
+    <None Remove="Assets\Images\Tool\DataOut.png" />
+    <None Remove="Assets\Images\Tool\Default.png" />
+    <None Remove="Assets\Images\Tool\Delay.png" />
+    <None Remove="Assets\Images\Tool\DisplayData.png" />
+    <None Remove="Assets\Images\Tool\DistancePL.png" />
+    <None Remove="Assets\Images\Tool\DistancePP.png" />
+    <None Remove="Assets\Images\Tool\else.png" />
+    <None Remove="Assets\Images\Tool\elseif.png" />
+    <None Remove="Assets\Images\Tool\end.png" />
+    <None Remove="Assets\Images\Tool\Enhance.png" />
+    <None Remove="Assets\Images\Tool\Filter.png" />
+    <None Remove="Assets\Images\Tool\FitCircle.png" />
+    <None Remove="Assets\Images\Tool\FitLine.png" />
+    <None Remove="Assets\Images\Tool\Folder.png" />
+    <None Remove="Assets\Images\Tool\GlobalVar.png" />
+    <None Remove="Assets\Images\Tool\GrabImage.png" />
+    <None Remove="Assets\Images\Tool\If.png" />
+    <None Remove="Assets\Images\Tool\IfStart.png" />
+    <None Remove="Assets\Images\Tool\ImageScript.png" />
+    <None Remove="Assets\Images\Tool\LinesDistance.png" />
+    <None Remove="Assets\Images\Tool\Matching.png" />
+    <None Remove="Assets\Images\Tool\Matching1.png" />
+    <None Remove="Assets\Images\Tool\MeasureCircle.png" />
+    <None Remove="Assets\Images\Tool\MeasureLine.png" />
+    <None Remove="Assets\Images\Tool\MeasureRect.png" />
+    <None Remove="Assets\Images\Tool\Morphology.png" />
+    <None Remove="Assets\Images\Tool\MovePoint.png" />
+    <None Remove="Assets\Images\Tool\MultiAxisInterpolation.png" />
+    <None Remove="Assets\Images\Tool\NPointCal.png" />
+    <None Remove="Assets\Images\Tool\PerProcessing.png" />
+    <None Remove="Assets\Images\Tool\PLCCommunicate.png" />
+    <None Remove="Assets\Images\Tool\PLCRead.png" />
+    <None Remove="Assets\Images\Tool\PLCWrite.png" />
+    <None Remove="Assets\Images\Tool\plugin %2810%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %28101%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %28102%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %28103%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %28105%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %28106%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %28107%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %28108%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2811%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2812%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2813%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2817%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2818%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2819%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %282%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2821%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2823%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2824%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2825%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2826%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2827%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2828%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2829%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %283%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2831%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2833%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2835%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2837%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2838%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2839%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %284%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2842%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2843%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2844%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2849%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2850%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2852%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2853%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2854%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2855%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2858%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2859%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2860%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2861%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2863%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2864%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2865%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2866%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2869%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %287%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2871%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2872%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2873%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2874%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2875%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2877%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2879%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %288%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2883%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2887%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2888%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2889%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %289%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2891%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2893%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2894%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2895%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2897%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2898%29.png" />
+    <None Remove="Assets\Images\Tool\plugin %2899%29.png" />
+    <None Remove="Assets\Images\Tool\plugin.png" />
+    <None Remove="Assets\Images\Tool\PositionFix.png" />
+    <None Remove="Assets\Images\Tool\QRCode.png" />
+    <None Remove="Assets\Images\Tool\QueueIn.png" />
+    <None Remove="Assets\Images\Tool\Receive.png" />
+    <None Remove="Assets\Images\Tool\ReceiveStr.png" />
+    <None Remove="Assets\Images\Tool\recycleEnd.png" />
+    <None Remove="Assets\Images\Tool\recycleStart.png" />
+    <None Remove="Assets\Images\Tool\RotateNewPoint.png" />
+    <None Remove="Assets\Images\Tool\RunProject.png" />
+    <None Remove="Assets\Images\Tool\SaveImage.png" />
+    <None Remove="Assets\Images\Tool\Send.png" />
+    <None Remove="Assets\Images\Tool\SendStr.png" />
+    <None Remove="Assets\Images\Tool\ShowImage.png" />
+    <None Remove="Assets\Images\Tool\ShowPoint.png" />
+    <None Remove="Assets\Images\Tool\SingleAxisMove.png" />
+    <None Remove="Assets\Images\Tool\SplitString.png" />
+    <None Remove="Assets\Images\Tool\SplitText.png" />
+    <None Remove="Assets\Images\Tool\StopWhile.png" />
+    <None Remove="Assets\Images\Tool\StrFormat.png" />
+    <None Remove="Assets\Images\Tool\SystemTime.png" />
+    <None Remove="Assets\Images\Tool\Table.png" />
+    <None Remove="Assets\Images\Tool\Text.png" />
+    <None Remove="Assets\Images\Tool\TimeSlice.png" />
+    <None Remove="Assets\Images\Tool\VarDefine.png" />
+    <None Remove="Assets\Images\Tool\VarSet.png" />
+    <None Remove="Assets\Images\Tool\While.png" />
+    <None Remove="Assets\Images\Tool\WriteText.png" />
+    <None Remove="Assets\Images\Tool\主流程.png" />
+    <None Remove="Assets\Images\Tool\子流程.png" />
+    <None Remove="Assets\Images\Tool\方法.png" />
+    <None Remove="Assets\Images\Tool\流程.png" />
+    <None Remove="Assets\Images\VM.ico" />
+    <None Remove="Assets\Images\Warn.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="Assets\Collection.xaml" />
+    <Page Remove="Generic.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dirkster.AvalonDock" Version="4.72.1" />
+    <PackageReference Include="Dirkster.AvalonDock.Themes.VS2013" Version="4.72.1" />
+    <PackageReference Include="HandyControl" Version="3.5.1" />
+    <PackageReference Include="MahApps.Metro" Version="2.4.10" />
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="5.1.0" />
+    <PackageReference Include="MaterialDesignThemes" Version="5.1.1-ci795" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="NLog" Version="5.3.4" />
+    <PackageReference Include="System.IO.Ports" Version="9.0.0-rc.2.24473.5" />
+    <PackageReference Include="System.Runtime.InteropServices.RuntimeInformation" Version="4.3.0" />
+    <PackageReference Include="System.Runtime.Serialization.Primitives" Version="4.3.0" />
+    <PackageReference Include="WPFLocalizeExtension" Version="3.10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\03Dll\EventMgrLib\EventMgrLib.csproj" />
+    <ProjectReference Include="..\..\03Dll\VM.HIK\VM.HIK.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="AxInterop.MvRenderActivexLib">
+      <HintPath>..\..\03Dll\lib\AxInterop.MvRenderActivexLib.dll</HintPath>
+    </Reference>
+    <Reference Include="HslCommunication">
+      <HintPath>..\..\03Dll\lib\HslCommunication.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.CodeCompletion">
+      <HintPath>..\..\..\..\..\UpperComputer\InexbotVision\03Dll\lib\ICSharpCode.CodeCompletion.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.MvRenderActivexLib">
+      <HintPath>..\..\03Dll\lib\Interop.MvRenderActivexLib.dll</HintPath>
+    </Reference>
+    <Reference Include="MvCameraControl.Net">
+      <HintPath>..\..\03Dll\lib\MvCameraControl.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDCommonTool.Net">
+      <HintPath>..\..\03Dll\lib\MVDCommonTool.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDCore.Net">
+      <HintPath>..\..\03Dll\lib\MVDCore.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDImage.Net">
+      <HintPath>..\..\03Dll\lib\MVDImage.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDPositionFix.Net">
+      <HintPath>..\..\03Dll\lib\MVDPositionFix.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDPreproMask.Net">
+      <HintPath>..\..\03Dll\lib\MVDPreproMask.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDSDK.VMControls.BaseInterface">
+      <HintPath>..\..\03Dll\lib\MVDSDK.VMControls.BaseInterface.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDShape.Net">
+      <HintPath>..\..\03Dll\lib\MVDShape.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDVersionObtain.Net">
+      <HintPath>..\..\03Dll\lib\MVDVersionObtain.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDVMControlBaseClass.Net">
+      <HintPath>..\..\03Dll\lib\MVDVMControlBaseClass.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MvRenderActiveX.Net">
+      <HintPath>..\..\03Dll\lib\MvRenderActiveX.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="ScintillaNET">
+      <HintPath>..\..\..\..\..\UpperComputer\InexbotVision\03Dll\lib\ScintillaNET.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <HintPath>..\..\03Dll\lib\System.Windows.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsFormsIntegration">
+      <HintPath>..\..\03Dll\lib\WindowsFormsIntegration.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Collection.xaml" />
+    <Resource Include="Assets\Fonts\digital_display - 副本.ttf" />
+    <Resource Include="Assets\Fonts\digital_display.ttf" />
+    <Resource Include="Assets\Fonts\iconfont.ttf" />
+    <Resource Include="Assets\Images\Alarm.png" />
+    <Resource Include="Assets\Images\Error.png" />
+    <Resource Include="Assets\Images\icon.jpeg" />
+    <Resource Include="Assets\Images\Info.png" />
+    <Resource Include="Assets\Images\Logo.jpg" />
+    <Resource Include="Assets\Images\Logo.png" />
+    <Resource Include="Assets\Images\SplashScreen.png" />
+    <Resource Include="Assets\Images\SplashScreenBackground.png" />
+    <Resource Include="Assets\Images\ToolBar\btnAddProject.png" />
+    <Resource Include="Assets\Images\ToolBar\btnDeleteProject.png" />
+    <Resource Include="Assets\Images\ToolBar\Continue.png" />
+    <Resource Include="Assets\Images\ToolBar\DESIGN_ui.cn.png" />
+    <Resource Include="Assets\Images\ToolBar\disable.png" />
+    <Resource Include="Assets\Images\ToolBar\else.png" />
+    <Resource Include="Assets\Images\ToolBar\elseif.png" />
+    <Resource Include="Assets\Images\ToolBar\end.png" />
+    <Resource Include="Assets\Images\ToolBar\ExpandUpAndDown.png" />
+    <Resource Include="Assets\Images\ToolBar\export.png" />
+    <Resource Include="Assets\Images\ToolBar\function.png" />
+    <Resource Include="Assets\Images\ToolBar\if.png" />
+    <Resource Include="Assets\Images\ToolBar\import.png" />
+    <Resource Include="Assets\Images\ToolBar\loadRun.png" />
+    <Resource Include="Assets\Images\ToolBar\lookup.png" />
+    <Resource Include="Assets\Images\ToolBar\OnceStart.png" />
+    <Resource Include="Assets\Images\ToolBar\OnlyDisplayProcessManage.png" />
+    <Resource Include="Assets\Images\ToolBar\OnlyDisplayTool.png" />
+    <Resource Include="Assets\Images\ToolBar\recycleEnd.png" />
+    <Resource Include="Assets\Images\ToolBar\recycleStart.png" />
+    <Resource Include="Assets\Images\ToolBar\right.png" />
+    <Resource Include="Assets\Images\ToolBar\rightFlow.png" />
+    <Resource Include="Assets\Images\ToolBar\SelectedExecute.png" />
+    <Resource Include="Assets\Images\ToolBar\solutionList.png" />
+    <Resource Include="Assets\Images\ToolBar\Start.png" />
+    <Resource Include="Assets\Images\ToolBar\StepExecute.png" />
+    <Resource Include="Assets\Images\ToolBar\Stop.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbCamera.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbCommunication.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbCopyModule.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbGlobalVar.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbInfo.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbNewSlotion.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbOpenSolution.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbPastemModule.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbRunCycle.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbRunOnce.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbSaveSolution.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbSettingModule.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbSettingProject.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbStop.png" />
+    <Resource Include="Assets\Images\ToolBar\tsbUserManger.png" />
+    <Resource Include="Assets\Images\ToolBar\unloadRun.png" />
+    <Resource Include="Assets\Images\ToolBar\主流程.png" />
+    <Resource Include="Assets\Images\ToolBar\子流程.png" />
+    <Resource Include="Assets\Images\ToolBar\工具箱.png" />
+    <Resource Include="Assets\Images\ToolBar\箭头-右.png" />
+    <Resource Include="Assets\Images\Tool\AssignmentStr.png" />
+    <Resource Include="Assets\Images\Tool\Binary.png" />
+    <Resource Include="Assets\Images\Tool\Blob.png" />
+    <Resource Include="Assets\Images\Tool\BuildLl.png" />
+    <Resource Include="Assets\Images\Tool\CalculateOffset.png" />
+    <Resource Include="Assets\Images\Tool\CallRun.png" />
+    <Resource Include="Assets\Images\Tool\Coordinate.png" />
+    <Resource Include="Assets\Images\Tool\CoordinateAffine.png" />
+    <Resource Include="Assets\Images\Tool\CreatePoints.png" />
+    <Resource Include="Assets\Images\Tool\CreateROI.png" />
+    <Resource Include="Assets\Images\Tool\CreateString.png" />
+    <Resource Include="Assets\Images\Tool\CSharpScript.png" />
+    <Resource Include="Assets\Images\Tool\D.png" />
+    <Resource Include="Assets\Images\Tool\DataCheck.png" />
+    <Resource Include="Assets\Images\Tool\DataIn.png" />
+    <Resource Include="Assets\Images\Tool\DataOut.png" />
+    <Resource Include="Assets\Images\Tool\Default.png" />
+    <Resource Include="Assets\Images\Tool\Delay.png" />
+    <Resource Include="Assets\Images\Tool\DisplayData.png" />
+    <Resource Include="Assets\Images\Tool\DistancePL.png" />
+    <Resource Include="Assets\Images\Tool\DistancePP.png" />
+    <Resource Include="Assets\Images\Tool\else.png" />
+    <Resource Include="Assets\Images\Tool\elseif.png" />
+    <Resource Include="Assets\Images\Tool\end.png" />
+    <Resource Include="Assets\Images\Tool\Enhance.png" />
+    <Resource Include="Assets\Images\Tool\Filter.png" />
+    <Resource Include="Assets\Images\Tool\FitCircle.png" />
+    <Resource Include="Assets\Images\Tool\FitLine.png" />
+    <Resource Include="Assets\Images\Tool\Folder.png" />
+    <Resource Include="Assets\Images\Tool\GlobalVar.png" />
+    <Resource Include="Assets\Images\Tool\GrabImage.png" />
+    <Resource Include="Assets\Images\Tool\If.png" />
+    <Resource Include="Assets\Images\Tool\IfStart.png" />
+    <Resource Include="Assets\Images\Tool\ImageScript.png" />
+    <Resource Include="Assets\Images\Tool\LinesDistance.png" />
+    <Resource Include="Assets\Images\Tool\Matching.png" />
+    <Resource Include="Assets\Images\Tool\Matching1.png" />
+    <Resource Include="Assets\Images\Tool\MeasureCircle.png" />
+    <Resource Include="Assets\Images\Tool\MeasureLine.png" />
+    <Resource Include="Assets\Images\Tool\MeasureRect.png" />
+    <Resource Include="Assets\Images\Tool\Morphology.png" />
+    <Resource Include="Assets\Images\Tool\MovePoint.png" />
+    <Resource Include="Assets\Images\Tool\MultiAxisInterpolation.png" />
+    <Resource Include="Assets\Images\Tool\NPointCal.png" />
+    <Resource Include="Assets\Images\Tool\PerProcessing.png" />
+    <Resource Include="Assets\Images\Tool\PLCCommunicate.png" />
+    <Resource Include="Assets\Images\Tool\PLCRead.png" />
+    <Resource Include="Assets\Images\Tool\PLCWrite.png" />
+    <Resource Include="Assets\Images\Tool\plugin (10).png" />
+    <Resource Include="Assets\Images\Tool\plugin (101).png" />
+    <Resource Include="Assets\Images\Tool\plugin (102).png" />
+    <Resource Include="Assets\Images\Tool\plugin (103).png" />
+    <Resource Include="Assets\Images\Tool\plugin (105).png" />
+    <Resource Include="Assets\Images\Tool\plugin (106).png" />
+    <Resource Include="Assets\Images\Tool\plugin (107).png" />
+    <Resource Include="Assets\Images\Tool\plugin (108).png" />
+    <Resource Include="Assets\Images\Tool\plugin (11).png" />
+    <Resource Include="Assets\Images\Tool\plugin (12).png" />
+    <Resource Include="Assets\Images\Tool\plugin (13).png" />
+    <Resource Include="Assets\Images\Tool\plugin (17).png" />
+    <Resource Include="Assets\Images\Tool\plugin (18).png" />
+    <Resource Include="Assets\Images\Tool\plugin (19).png" />
+    <Resource Include="Assets\Images\Tool\plugin (2).png" />
+    <Resource Include="Assets\Images\Tool\plugin (21).png" />
+    <Resource Include="Assets\Images\Tool\plugin (23).png" />
+    <Resource Include="Assets\Images\Tool\plugin (24).png" />
+    <Resource Include="Assets\Images\Tool\plugin (25).png" />
+    <Resource Include="Assets\Images\Tool\plugin (26).png" />
+    <Resource Include="Assets\Images\Tool\plugin (27).png" />
+    <Resource Include="Assets\Images\Tool\plugin (28).png" />
+    <Resource Include="Assets\Images\Tool\plugin (29).png" />
+    <Resource Include="Assets\Images\Tool\plugin (3).png" />
+    <Resource Include="Assets\Images\Tool\plugin (31).png" />
+    <Resource Include="Assets\Images\Tool\plugin (33).png" />
+    <Resource Include="Assets\Images\Tool\plugin (35).png" />
+    <Resource Include="Assets\Images\Tool\plugin (37).png" />
+    <Resource Include="Assets\Images\Tool\plugin (38).png" />
+    <Resource Include="Assets\Images\Tool\plugin (39).png" />
+    <Resource Include="Assets\Images\Tool\plugin (4).png" />
+    <Resource Include="Assets\Images\Tool\plugin (42).png" />
+    <Resource Include="Assets\Images\Tool\plugin (43).png" />
+    <Resource Include="Assets\Images\Tool\plugin (44).png" />
+    <Resource Include="Assets\Images\Tool\plugin (49).png" />
+    <Resource Include="Assets\Images\Tool\plugin (50).png" />
+    <Resource Include="Assets\Images\Tool\plugin (52).png" />
+    <Resource Include="Assets\Images\Tool\plugin (53).png" />
+    <Resource Include="Assets\Images\Tool\plugin (54).png" />
+    <Resource Include="Assets\Images\Tool\plugin (55).png" />
+    <Resource Include="Assets\Images\Tool\plugin (58).png" />
+    <Resource Include="Assets\Images\Tool\plugin (59).png" />
+    <Resource Include="Assets\Images\Tool\plugin (60).png" />
+    <Resource Include="Assets\Images\Tool\plugin (61).png" />
+    <Resource Include="Assets\Images\Tool\plugin (63).png" />
+    <Resource Include="Assets\Images\Tool\plugin (64).png" />
+    <Resource Include="Assets\Images\Tool\plugin (65).png" />
+    <Resource Include="Assets\Images\Tool\plugin (66).png" />
+    <Resource Include="Assets\Images\Tool\plugin (69).png" />
+    <Resource Include="Assets\Images\Tool\plugin (7).png" />
+    <Resource Include="Assets\Images\Tool\plugin (71).png" />
+    <Resource Include="Assets\Images\Tool\plugin (72).png" />
+    <Resource Include="Assets\Images\Tool\plugin (73).png" />
+    <Resource Include="Assets\Images\Tool\plugin (74).png" />
+    <Resource Include="Assets\Images\Tool\plugin (75).png" />
+    <Resource Include="Assets\Images\Tool\plugin (77).png" />
+    <Resource Include="Assets\Images\Tool\plugin (79).png" />
+    <Resource Include="Assets\Images\Tool\plugin (8).png" />
+    <Resource Include="Assets\Images\Tool\plugin (83).png" />
+    <Resource Include="Assets\Images\Tool\plugin (87).png" />
+    <Resource Include="Assets\Images\Tool\plugin (88).png" />
+    <Resource Include="Assets\Images\Tool\plugin (89).png" />
+    <Resource Include="Assets\Images\Tool\plugin (9).png" />
+    <Resource Include="Assets\Images\Tool\plugin (91).png" />
+    <Resource Include="Assets\Images\Tool\plugin (93).png" />
+    <Resource Include="Assets\Images\Tool\plugin (94).png" />
+    <Resource Include="Assets\Images\Tool\plugin (95).png" />
+    <Resource Include="Assets\Images\Tool\plugin (97).png" />
+    <Resource Include="Assets\Images\Tool\plugin (98).png" />
+    <Resource Include="Assets\Images\Tool\plugin (99).png" />
+    <Resource Include="Assets\Images\Tool\plugin.png" />
+    <Resource Include="Assets\Images\Tool\PositionFix.png" />
+    <Resource Include="Assets\Images\Tool\QRCode.png" />
+    <Resource Include="Assets\Images\Tool\QueueIn.png" />
+    <Resource Include="Assets\Images\Tool\Receive.png" />
+    <Resource Include="Assets\Images\Tool\ReceiveStr.png" />
+    <Resource Include="Assets\Images\Tool\recycleEnd.png" />
+    <Resource Include="Assets\Images\Tool\recycleStart.png" />
+    <Resource Include="Assets\Images\Tool\RotateNewPoint.png" />
+    <Resource Include="Assets\Images\Tool\RunProject.png" />
+    <Resource Include="Assets\Images\Tool\SaveImage.png" />
+    <Resource Include="Assets\Images\Tool\Send.png" />
+    <Resource Include="Assets\Images\Tool\SendStr.png" />
+    <Resource Include="Assets\Images\Tool\ShowImage.png" />
+    <Resource Include="Assets\Images\Tool\ShowPoint.png" />
+    <Resource Include="Assets\Images\Tool\SingleAxisMove.png" />
+    <Resource Include="Assets\Images\Tool\SplitString.png" />
+    <Resource Include="Assets\Images\Tool\SplitText.png" />
+    <Resource Include="Assets\Images\Tool\StopWhile.png" />
+    <Resource Include="Assets\Images\Tool\StrFormat.png" />
+    <Resource Include="Assets\Images\Tool\SystemTime.png" />
+    <Resource Include="Assets\Images\Tool\Table.png" />
+    <Resource Include="Assets\Images\Tool\Text.png" />
+    <Resource Include="Assets\Images\Tool\TimeSlice.png" />
+    <Resource Include="Assets\Images\Tool\VarDefine.png" />
+    <Resource Include="Assets\Images\Tool\VarSet.png" />
+    <Resource Include="Assets\Images\Tool\While.png" />
+    <Resource Include="Assets\Images\Tool\WriteText.png" />
+    <Resource Include="Assets\Images\Tool\主流程.png" />
+    <Resource Include="Assets\Images\Tool\子流程.png" />
+    <Resource Include="Assets\Images\Tool\方法.png" />
+    <Resource Include="Assets\Images\Tool\流程.png" />
+    <Resource Include="Assets\Images\VM.ico" />
+    <Resource Include="Assets\Images\Warn.png" />
+    <Resource Include="Generic.xaml" />
+  </ItemGroup>
+
+</Project>

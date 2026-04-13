@@ -1,0 +1,108 @@
+﻿<mah:MetroWindow x:Class="VM.Dialogs.Views.IpConfigView"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:local="clr-namespace:VM.Dialogs.Views"
+                mc:Ignorable="d"
+                Title="IP 配置"
+                Height="300"
+                Width="400"
+                WindowStartupLocation="CenterScreen"
+                ResizeMode="NoResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Dark.Blue.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/VM.start;component/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid VerticalAlignment="Center">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="40" />
+            <!-- 按钮区域 -->
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.5*" />
+            <!-- 左侧标签宽度 -->
+            <ColumnDefinition Width="2.5*" />
+            <!-- 右侧输入框宽度 -->
+        </Grid.ColumnDefinitions>
+
+        <!-- 推荐范围 -->
+        <TextBlock Grid.Row="0" Grid.Column="0" 
+                       Text="推荐范围"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Margin="10"
+                       FontSize="14"/>
+        <TextBox Grid.Row="0" Grid.Column="1" 
+                     Margin="10" 
+                     VerticalAlignment="Center"
+                     Height="30"
+                     FontSize="14"
+                     Text="{Binding RecommendedIP}"
+                     IsReadOnly="True"/>
+
+        <!-- IP 地址 -->
+        <TextBlock Grid.Row="1" Grid.Column="0" 
+                       Text="IP 地址"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Margin="10"
+                       FontSize="14"/>
+        <TextBox Grid.Row="1" Grid.Column="1" 
+                     Margin="10" 
+                     VerticalAlignment="Center"
+                     Height="30"
+                     FontSize="14" 
+                     Text="{Binding IP}"/>
+
+        <!-- 子网掩码 -->
+        <TextBlock Grid.Row="2" Grid.Column="0" 
+                       Text="子网掩码"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Margin="10"
+                       FontSize="14"/>
+        <TextBox Grid.Row="2" Grid.Column="1" 
+                     Margin="10" 
+                     VerticalAlignment="Center"
+                     Height="30"
+                     FontSize="14" 
+                     Text="{Binding SubnetMask}"/>
+
+        <!-- 默认网关 -->
+        <TextBlock Grid.Row="3" Grid.Column="0" 
+                       Text="默认网关"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Margin="10"
+                       FontSize="14"/>
+        <TextBox Grid.Row="3" Grid.Column="1" 
+                     Margin="10" 
+                     VerticalAlignment="Center"
+                     Height="30"
+                     FontSize="14" 
+                     Text="{Binding DefaultGateway}"/>
+
+        <!-- 配置按钮 -->
+        <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
+                    Content="配置"
+                    Margin="0,20,0,0"
+                    Width="120"
+                    Height="35"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Command="{Binding ConfigCommand}"/>
+    </Grid>
+</mah:MetroWindow>

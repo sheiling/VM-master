@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VM\VM.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="MVDCircleFind.Net">
+      <HintPath>..\ExternalLibraries\MVDCircleFind.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDHPFeaturePatMatch.Net">
+      <HintPath>..\ExternalLibraries\MVDHPFeaturePatMatch.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDCore.Net">
+      <HintPath>..\ExternalLibraries\MVDCore.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDImage.Net">
+      <HintPath>..\ExternalLibraries\MVDImage.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDPositionFix.Net">
+      <HintPath>..\ExternalLibraries\MVDPositionFix.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDShape.Net">
+      <HintPath>..\ExternalLibraries\MVDShape.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MvRenderActiveX.Net">
+      <HintPath>..\ExternalLibraries\MvRenderActiveX.Net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

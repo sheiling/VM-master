@@ -1,0 +1,278 @@
+﻿<mah:MetroWindow x:Class="VM.Start.Views.CommunicationSetView"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:local="clr-namespace:VM.Start.Views"
+                 xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                 xmlns:const="clr-namespace:VM.Start.Common.Const"
+                 xmlns:e="clr-namespace:VM.Common.Enums;assembly=VM"
+                 xmlns:enum="clr-namespace:VM.Common.Enums;assembly=VM"
+                 xmlns:lex="http://wpflocalizeextension.codeplex.com"
+                 xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
+                 xmlns:vm="clr-namespace:VM.Start.ViewModels"
+                 xmlns:helper="clr-namespace:VM.Start.Common.Helper"
+                 xmlns:converter="clr-namespace:VM.Start.Assets.Converter"
+                 xmlns:rightControl="clr-namespace:VM.Start.Common.RightControl"
+                 lex:LocalizeDictionary.DesignCulture="zh"
+                 lex:LocalizeDictionary.OutputMissingKeys="True"
+                 lex:ResxLocalizationProvider.DefaultAssembly="VM.Start"
+                 lex:ResxLocalizationProvider.DefaultDictionary="Resource"
+                 mc:Ignorable="d"
+                 Height="680" Width="980"
+                 AllowsTransparency="False" 
+                 WindowStartupLocation="CenterScreen"
+                 ResizeMode="CanResizeWithGrip"
+                 TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+                 TextElement.FontWeight="Medium"
+                 TextElement.FontSize="12"
+                 NonActiveGlowBrush="#CDFF0000"
+                 ShowTitleBar="True"
+                 ShowIconOnTitleBar="True"
+                 x:Name="window" Topmost="False" Loaded="window_Loaded">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Dark.Blue.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/VM.start;component/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <converter:Bool2VisibilityConverter x:Key="Bool2VisibilityConverter"/>
+            <rightControl:RightControl x:Key="RightControl"></rightControl:RightControl>
+        </ResourceDictionary>
+    </Window.Resources>
+    <mah:MetroWindow.LeftWindowCommands>
+        <mah:WindowCommands>
+            <TextBlock Text="&#xe638;" VerticalAlignment="Center" Margin="5 0" FontWeight="Light" FontFamily="{DynamicResource iconfont}" FontSize="16"/>
+            <TextBlock Text="通讯设置" VerticalAlignment="Center" Margin="5 0" FontWeight="Light"/>
+        </mah:WindowCommands>
+    </mah:MetroWindow.LeftWindowCommands>
+    <Grid Margin="0 1">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="55"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid x:Name="gd">
+                <Border x:Name="bd">
+                    <GroupBox Header="通讯列表" Height="{Binding ElementName=bd,Path=ActualHeight}"
+                              Width="{Binding ElementName=bd,Path=ActualWidth}"
+                              VerticalAlignment="Top" HorizontalAlignment="Left" Margin="2 0 0 0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="AUTO"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5 2">
+                                <TextBlock Text="通讯类型:" VerticalAlignment="Center"/>
+                                <ComboBox Width="130" Height="25" BorderThickness="0 0 0 1" Margin="5 0"
+                                          ItemsSource="{Binding CommunicationTypes}" SelectedItem="{Binding CommunicationType}"/>
+                                <Button  Content="&#xe657;" Width="30" Height="26" FontFamily="{DynamicResource iconfont}" FontSize="18" 
+                                                 Background="#330078D7"
+                                                 BorderBrush="#330078D7"
+                                                 ToolTip="添加" Command="{Binding DataOperateCommand}" CommandParameter="Add"/>
+                                <Button  Content="&#xe692;"  Width="30" Height="26" FontFamily="{DynamicResource iconfont}" FontSize="18" 
+                                                 Background="#330078D7"
+                                                 BorderBrush="#330078D7" Margin="5 0" 
+                                                 ToolTip="删除" Command="{Binding DataOperateCommand}" CommandParameter="Delete"/>
+
+                            </StackPanel>
+                            <DataGrid Grid.Row="2" AutoGenerateColumns="False" x:Name="dg"
+                                                  EnableColumnVirtualization="True"
+                                                  EnableRowVirtualization="True"
+                                                  VirtualizingPanel.IsVirtualizing="True"
+                                                  ItemsSource="{Binding CommunicationModels}" 
+                                                  SelectedItem="{Binding CurrentCommunication}"
+                                                  SelectedIndex="{Binding Communication_SelectedIndex}"
+                                                  FontSize="12" 
+                                                  RowHeaderWidth="20"
+                                                  SelectionUnit="FullRow"
+                                                  HeadersVisibility="Column"
+                                                  GridLinesVisibility="All"
+                                                  IsReadOnly="False" CanUserAddRows="False" >
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="通讯名称" IsReadOnly="True" Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding Key}" HorizontalAlignment="Left" BorderThickness="0" Background="Transparent" IsReadOnly="True"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="备注" IsReadOnly="False" Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding Remarks,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Stretch" BorderThickness="0" Background="Transparent"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="连接/断开" IsReadOnly="True" Width="auto">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <mah:ToggleSwitch IsOn="{Binding IsConnected,Mode=OneWay}" Command="{Binding ConnectCommand}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </GroupBox>
+                </Border>
+            </Grid>
+            <GridSplitter Grid.Column="1"/>
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <GroupBox Header="调试">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="{Binding CurrentCommunication.Key}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="Lime"/>
+                        <Grid Grid.Row="1">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="AUTO"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="AUTO"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="发送数据" VerticalAlignment="Center" FontSize="25"/>
+                                    <CheckBox Content="16进制发送" Margin="10 0" IsChecked="{Binding CurrentCommunication.IsSendByHex}"/>
+                                </StackPanel>
+                                <Border Grid.Row="1" x:Name="bd1">
+                                    <TextBox Grid.Row="1" 
+                                             Text="{Binding CurrentCommunication.SendText}" HorizontalContentAlignment="Left" VerticalContentAlignment="Top"
+                                             TextWrapping="Wrap"
+                                             BorderThickness="1" HorizontalAlignment="Stretch" 
+                                             Height="{Binding ElementName=bd1,Path=ActualHeight}"/>
+                                </Border>
+                                <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                    <Button Content="发送" Command="{Binding CurrentCommunication.SendCommand}"/>
+                                    <Button Content="清空" Margin="20 0" Command="{Binding CurrentCommunication.ClearSendTextCommand}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="2">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="AUTO"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="AUTO"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="接收数据" VerticalAlignment="Center" FontSize="25"/>
+                                    <CheckBox Content="16进制发送" Margin="10 0" IsChecked="{Binding CurrentCommunication.IsReceivedByHex}"/>
+                                </StackPanel>
+                                <Border Grid.Row="1" x:Name="bd2">
+                                    <TextBox Grid.Row="1" HorizontalContentAlignment="Left" VerticalContentAlignment="Top"
+                                             Text="{Binding CurrentCommunication.ReceiveText}" 
+                                             BorderThickness="1" HorizontalAlignment="Stretch" 
+                                             Height="{Binding ElementName=bd2,Path=ActualHeight}"/>
+                                </Border>
+                                <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                    <Button Content="清空" Margin="20 0" Command="{Binding CurrentCommunication.ClearReceiveTextCommand}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+
+                    </Grid>
+                </GroupBox>
+                <GroupBox Grid.Row="1" Header="参数设定">
+                    <Grid>
+                        <Grid.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Width" Value="80"/>
+                            </Style>
+                        </Grid.Resources>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Visibility="{Binding CurrentCommunication.CommunicationType,Converter={StaticResource EnumToVisibilityConverter},ConverterParameter={x:Static enum:eCommunicationType.TCP服务器}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="本地端口:"/>
+                                <mah:NumericUpDown Value="{Binding CurrentCommunication.LocalPort}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding CurrentCommunication.CommunicationType,Converter={StaticResource EnumToVisibilityConverter},ConverterParameter={x:Static enum:eCommunicationType.TCP客户端}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="目标IP:"/>
+                                <TextBox Text="{Binding CurrentCommunication.RemoteIP}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="目标端口:"/>
+                                <mah:NumericUpDown Value="{Binding CurrentCommunication.RemotePort}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding CurrentCommunication.CommunicationType,Converter={StaticResource EnumToVisibilityConverter},ConverterParameter={x:Static enum:eCommunicationType.UDP通讯}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="本地端口:"/>
+                                <mah:NumericUpDown Value="{Binding CurrentCommunication.LocalPort}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="目标IP:"/>
+                                <TextBox Text="{Binding CurrentCommunication.RemoteIP}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="目标端口:"/>
+                                <mah:NumericUpDown Value="{Binding CurrentCommunication.RemotePort}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding CurrentCommunication.CommunicationType,Converter={StaticResource EnumToVisibilityConverter},ConverterParameter={x:Static enum:eCommunicationType.串口通讯}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="串口号:"/>
+                                <ComboBox ItemsSource="{Binding CurrentCommunication.PortNames}" SelectedItem="{Binding CurrentCommunication.PortName}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="波特率:"/>
+                                <ComboBox ItemsSource="{Binding CurrentCommunication.BaudRates}" SelectedItem="{Binding CurrentCommunication.BaudRate}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="校验位:"/>
+                                <ComboBox ItemsSource="{Binding CurrentCommunication.Paritys}" SelectedItem="{Binding CurrentCommunication.Parity}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="数据位:"/>
+                                <ComboBox ItemsSource="{Binding CurrentCommunication.DataBitsList}" SelectedItem="{Binding CurrentCommunication.DataBits}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="停止位:"/>
+                                <ComboBox ItemsSource="{Binding CurrentCommunication.StopBitsList}" SelectedItem="{Binding CurrentCommunication.StopBits}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="备注:"/>
+                                <TextBox Text="{Binding CurrentCommunication.Remarks,UpdateSourceTrigger=PropertyChanged}" Width="120" Margin="5 0" BorderThickness="0 0 0 1"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="1" BorderBrush="White" BorderThickness="0 0.5 0 0">
+            <DockPanel LastChildFill="True">
+                <StackPanel Margin="10 0 0 0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnCancel" Content="取消" HorizontalAlignment="Right" Margin="10 0" Click="btnCancel_Click"/>
+                    <Button x:Name="btnConfirm" Content="确认" HorizontalAlignment="Right" Margin="10 0" Command="{Binding ConfirmCommand}"
+                            Background="#FFFF2000" BorderBrush="#FFFF2000"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</mah:MetroWindow>

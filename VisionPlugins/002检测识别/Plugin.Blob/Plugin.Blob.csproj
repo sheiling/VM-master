@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 直接设置输出路径为目标文件夹 -->
+    <OutputPath>..\..\..\VisionPluginAssemblies\</OutputPath>
+    <!-- 禁止生成 net8.0-windows 子文件夹 -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <BaseOutputPath>..\..\..\VisionPluginAssemblies\</BaseOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <Optimize>False</Optimize>
+    <!-- Debug配置通常没有优化 -->
+    <OutputPath>..\..\..\VisionPluginAssemblies\</OutputPath>
+    <!-- Debug模式的输出路径 -->
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <Optimize>True</Optimize>
+    <!-- Release配置通常启用优化 -->
+    <OutputPath>..\..\..\VisionPluginAssemblies\</OutputPath>
+    <!-- Release模式的输出路径 -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Images\Tool\Blob.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\VM.Start\VM.Start.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="MVDBlobFind.Net">
+      <HintPath>..\..\..\ExternalLibraries\MVDBlobFind.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDCommonTool.Net">
+      <HintPath>..\..\..\ExternalLibraries\MVDCommonTool.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDCore.Net">
+      <HintPath>..\..\..\ExternalLibraries\MVDCore.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDImage.Net">
+      <HintPath>..\..\..\ExternalLibraries\MVDImage.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDPositionFix.Net">
+      <HintPath>..\..\..\ExternalLibraries\MVDPositionFix.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MVDShape.Net">
+      <HintPath>..\..\..\ExternalLibraries\MVDShape.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MvRenderActiveX.Net">
+      <HintPath>..\..\..\ExternalLibraries\MvRenderActiveX.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <HintPath>..\..\..\ExternalLibraries\System.Windows.Forms.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Images\Tool\Blob.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Resource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
