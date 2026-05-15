@@ -1,0 +1,263 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MvRenderActiveX.Net</name>
+    </assembly>
+    <members>
+        <member name="T:VisionDesigner.MVDRenderActivex">
+            <summary>
+            Class of render activeX
+            </summary>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.AboutBox">
+            <summary>
+            Version information
+            </summary>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.LoadImageFromFile(System.String)">
+            <summary>
+            Load image from local file.
+            </summary>
+            <param name="pcFileName">The file name including path.</param>
+            <param name="bRetainShape">Retain shapes or not</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.LoadImageFromData(System.Byte[],System.UInt32,System.UInt32,System.UInt32,System.Int16)">
+            <summary>
+            Load image from data buffer.
+            </summary>
+            <param name="arrData">Data buffer</param>
+            <param name="nDataLen">size of the data stream (Byte)</param>
+            <param name="nWidth">Image width</param>
+            <param name="nHeight">Image height</param>
+            <param name="enPixelType">Pixel type</param>
+            <param name="bRetainShape">Retain shapes or not</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.LoadImageFromObject(VisionDesigner.CMvdImage)">
+            <summary>
+            Load image from CMvdImage object.
+            </summary>
+            <param name="cInImage">object of CMvdImage type</param>
+            <param name="bRetainShape">Retain shapes or not</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.SaveImage(System.String,VisionDesigner.MVD_FILE_FORMAT,System.UInt32,VisionDesigner.MVD_SAVE_TYPE)">
+            <summary>
+            Save image (Only BMP is supported in current version)
+            </summary>
+            <param name="pcFileName">File name including path</param>
+            <param name="enFileFormat">File format</param>
+            <param name="nJpegQuality">Compression ratio of JPEG format ((0,100]). Do not take effect for other formats.</param>
+            <param name="enSaveType">Save type(default is saving result image)</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.ClearImages">
+            <summary>
+            Clear images
+            </summary>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.AddShape(VisionDesigner.CMvdShape)">
+            <summary>
+            Add a shape.
+            </summary>
+            <param name="cMvdShape">The shape object</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.DeleteShape(VisionDesigner.CMvdShape)">
+            <summary>
+            Deleted a shape that has added.
+            </summary>
+            <param name="nShapeHandle">Handle of the shape to delete.</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.Display(VisionDesigner.MVDRenderActivex.MVD_REFRESH_MODE)">
+            <summary>
+            Refresh the display region.
+            </summary>
+            <param name="enRefreshMode">Refresh mode(default is async)</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.UpdateShapeInfo(VisionDesigner.CMvdShape@,System.Boolean)">
+            <summary>
+            Get or Set the shape information.
+            </summary>
+            <param name="cMvdShape">Shape object</param>
+            <param name="bSaveAndValidate">Sets when true, gets when false</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.UpdateMaskImage(VisionDesigner.CMvdImage,System.Boolean)">
+            <summary>
+            Get or Set the region image information.
+            </summary>
+            <param name="cMaskImage">Region image object</param>
+            <param name="bSaveAndValidate">Sets when true, gets when false</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.ClearShapes">
+            <summary>
+            Clear shapes that has added.
+            </summary>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.SetMenuState(System.UInt32,System.UInt32,System.String)">
+            <summary>
+            Set menu state.
+            </summary>
+            <param name="nMenuID">The menu item ID</param>
+            <param name="nMenuCmdKey">The menu command</param>
+            <param name="pcMenuCmdValue">The menu name used to rename</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.SetConfiguration(System.UInt32,System.Int32)">
+            <summary>
+            Set configuration.
+            </summary>
+            <param name="nParamKey">The key of the render param</param>
+            <param name="nParamValue">The value of the render param</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.ResetDisplayState">
+            <summary>
+            Reset display state to original state.
+            </summary>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.TransformCoordinate(System.Single,System.Single,System.Single@,System.Single@,VisionDesigner.MVDCoordTransType)">
+            <summary>
+            Transform coordinate.
+            </summary>
+            <param name="fSrcX">Source X coordinate</param>
+            <param name="fSrcY">Source Y coordinate</param>
+            <param name="fDstX">Destination X coordinate reference </param>
+            <param name="fDstY">Destination Y coordinate reference</param>
+            <param name="enTransType">Coordinate transformation type(MVDCoordTransType)</param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.MV_ZoomCanvas(System.Single,System.Single,System.Single)">
+            <summary>
+            图像缩放
+            </summary>
+            <param name="fX">缩放点x坐标</param>
+            <param name="fY">缩放点y坐标</param>
+            <param name="fZoomRate">缩放比例 </param>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.MV_ZoomImage(System.Single,System.Single,System.Single)">
+            <summary>
+            图像缩放
+            </summary>
+            <param name="fX">缩放点x坐标</param>
+            <param name="fY">缩放点y坐标</param>
+            <param name="fZoomRate">缩放比例 </param>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:VisionDesigner.MVDRenderActivex.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="P:VisionDesigner.MVDRenderActivex.EnableRetainShape">
+            <summary>
+            同分辨率图像切换是否保留图形
+            </summary>
+        </member>
+        <member name="P:VisionDesigner.MVDRenderActivex.BackColor">
+            <summary>
+            背景色
+            </summary>
+        </member>
+        <member name="P:VisionDesigner.MVDRenderActivex.MenuLanguage">
+            <summary>
+            菜单语言
+            </summary>
+        </member>
+        <member name="P:VisionDesigner.MVDRenderActivex.InteractType">
+            <summary>
+            界面交互类型
+            </summary>
+        </member>
+        <member name="P:VisionDesigner.MVDRenderActivex.InterpolationMode">
+            <summary>
+            差值模式
+            </summary>
+        </member>
+        <member name="E:VisionDesigner.MVDRenderActivex.MVDShapeChangedEvent">
+            <summary>
+            The event that the shape is changed by an interaction on the dialog.
+            </summary>
+            <param name="enEventType">Type of the event.</param>
+            <param name="enShapeType">Type of the shape changed.</param>
+            <param name="nShapeHandle">Handle of the shape changed.</param>
+        </member>
+        <member name="T:VisionDesigner.MVDRenderActivex.MVD_SHAPE_EVENT_TYPE">
+            <summary>
+            Enumeration definition for event type of shape
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_SHAPE_EVENT_TYPE.MVD_SHAPE_UNDEFINE">
+            <summary>
+            ch: 未定义的图形事件 | en: Unspecified event
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_SHAPE_EVENT_TYPE.MVD_SHAPE_ADDED">
+            <summary>
+            ch: 图形添加事件 | en: Event of shape added.
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_SHAPE_EVENT_TYPE.MVD_SHAPE_DELETED">
+            <summary>
+            ch: 图形删除事件 | en: Event of shape deleted.
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_SHAPE_EVENT_TYPE.MVD_SHAPE_EDITED">
+            <summary>
+            ch: 图形编辑事件 | en: Event of shape edited.
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_SHAPE_EVENT_TYPE.MVD_SHAPE_SELECTED">
+            <summary>
+            ch: 图形选中事件 | en: Event of shape selected.
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_SHAPE_INNER_EVENT_TYPE.MVD_SHAPE_EDITED_PRO">
+            ch: 图形编辑事件（内部使用） | en: Event of shape edited(Internal use).
+        </member>
+        <member name="T:VisionDesigner.MVDRenderActivex.MVD_IMAGE_EVENT_TYPE">
+            <summary>
+            Enumeration definition for event type of image
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_IMAGE_EVENT_TYPE.MVD_IMAGE_UNDEFINED">
+            <summary>
+            ch: 未定义的图像事件 | en: Unspecified event
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_IMAGE_EVENT_TYPE.MVD_MASK_IMAGE_ADDED">
+            <summary>
+            ch: 掩膜图像添加事件 | en: Event of mask image addded
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_IMAGE_EVENT_TYPE.MVD_MASK_IMAGE_EDITED">
+            <summary>
+            ch: 掩膜图像编辑事件 | en: Event of mask image edited
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_IMAGE_EVENT_TYPE.MVD_MASK_IMAGE_DELETED">
+            <summary>
+            ch: 掩膜图像删除事件 | en: Event of mask image deleted
+            </summary>
+        </member>
+        <member name="T:VisionDesigner.MVDRenderActivex.MVD_REFRESH_MODE">
+            <summary>
+            Enumeration definition for refresh mode
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_REFRESH_MODE.Sync">
+            <summary>
+            ch: 同步刷新 | en: Synchronous refresh
+            </summary>
+        </member>
+        <member name="F:VisionDesigner.MVDRenderActivex.MVD_REFRESH_MODE.Async">
+            <summary>
+            ch: 异步刷新 | en: Asynchronous refresh
+            </summary>
+        </member>
+    </members>
+</doc>
