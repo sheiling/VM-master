@@ -25,9 +25,7 @@ namespace VM.Start.Services
 
         public static void InitPlugin()
         {
-
             //string PlugInsDir = Path.Combine(System.Environment.CurrentDirectory, "Plugins\\");
-
             // Get the root directory of the current application
             string rootDir = AppDomain.CurrentDomain.BaseDirectory;
 

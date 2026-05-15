@@ -24,8 +24,8 @@ namespace VM.Start
         private void MainView_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
             // 取消关闭操作，并隐藏窗口
-            e.Cancel = true;
-            this.Hide();
+            //e.Cancel = true;
+            //this.Hide();
         }
 
         private void LaunchVMSite(object sender, RoutedEventArgs e)
